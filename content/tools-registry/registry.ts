@@ -1062,4 +1062,36 @@ console.log(text);`,
     websiteUrl: 'https://github-tools.com',
     npmUrl: 'https://www.npmjs.com/package/@github-tools/sdk',
   },
+  {
+    slug: 'grades',
+    name: 'Grades.com Reviews',
+    description:
+      'Customer review tools for businesses on Grades.com. Search Google reviews and other customer reviews by words, star rating, date or reply status, get review totals for any period, draft replies to reviews (nothing is posted) and, after the user confirms, email a customer a review request. Pass readOnly: true for the three read-only tools.',
+    packageName: '@gradescom/ai-sdk',
+    tags: ['reviews', 'customer-feedback', 'reputation', 'business'],
+    apiKeyEnvName: 'GRADES_API_KEY',
+    installCommand: {
+      pnpm: 'pnpm add @gradescom/ai-sdk',
+      npm: 'npm install @gradescom/ai-sdk',
+      yarn: 'yarn add @gradescom/ai-sdk',
+      bun: 'bun add @gradescom/ai-sdk',
+    },
+    codeExample: `import { generateText, isStepCount } from 'ai';
+import { gradesTools } from '@gradescom/ai-sdk';
+
+const { text } = await generateText({
+  model: 'openai/gpt-5-mini',
+  prompt:
+    'Which of my reviews from the last 30 days still need a reply? Draft a reply to the lowest rated one.',
+  tools: gradesTools(),
+  toolApproval: { send_review_request: 'user-approval' },
+  stopWhen: isStepCount(5),
+});
+
+console.log(text);`,
+    docsUrl: 'https://github.com/smart-sites/ai-sdk-grades#readme',
+    apiKeyUrl: 'https://my.grades.com/connect',
+    websiteUrl: 'https://www.grades.com',
+    npmUrl: 'https://www.npmjs.com/package/@gradescom/ai-sdk',
+  },
 ];
